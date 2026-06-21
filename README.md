@@ -80,7 +80,7 @@ CodeAlpha Frontend Development Internship
 
 ## 📁 Repository Name
 
-`CodeAlpha_MusicPlayer`
+`CodeAlpha_Music_Player`
 
 ## 🌟 Acknowledgement
 
