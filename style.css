@@ -1,0 +1,290 @@
+/* ========== CORE SYSTEM MINIMAL CONFIGURATION ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: #0f172a; /* Slate Dark Match Palette */
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ========== INTEGRATED WORKSPACE LAYOUT CONTAINER ========== */
+.player-container {
+    background: #0b1329;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: 360px 300px;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+/* ========== MAIN CONTROLLER BLOCK PANEL ========== */
+.player-main {
+    padding: 30px;
+    border-right: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.player-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    background: rgba(56, 189, 248, 0.08);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+}
+
+.window-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.red { background: #ef4444; }
+.yellow { background: #f59e0b; }
+.green { background: #10b981; }
+
+/* Dynamic Album Image Artwork Window Canvas */
+.track-art-wrapper {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 25px;
+}
+
+.track-art {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Metadata Text Elements */
+.track-details {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.track-details h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.track-details p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* ========== TIMELINE SCRUBBER UI INTERACTION ========== */
+.progress-section {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.time-stamp {
+    font-size: 0.75rem;
+    font-family: monospace;
+    color: #64748b;
+    min-width: 30px;
+}
+
+input[type="range"] {
+    flex: 1;
+    height: 4px;
+    background: #1e293b;
+    border-radius: 2px;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #38bdf8;
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* ========== BUTTON CONTROL SYSTEM INTERFACE ========== */
+.controls-grid {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: #0ea5e9;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+
+.btn-primary:hover {
+    background: #38bdf8;
+    transform: scale(1.05);
+}
+
+.btn-secondary:hover {
+    color: #f1f5f9;
+}
+
+/* Volume Panel Layout Row */
+.volume-container {
+    width: 80%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.volume-icon {
+    color: #64748b;
+}
+
+/* ========== SIDEBAR TRACK LIST QUEUE PANEL ========== */
+.player-sidebar {
+    padding: 30px;
+    background: #080d1a;
+    display: flex;
+    flex-direction: column;
+}
+
+.player-sidebar h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.playlist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    max-height: 330px;
+}
+
+/* Dynamic Track Item Elements UI */
+.playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.playlist-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: #1e293b;
+}
+
+.playlist-item.active {
+    background: rgba(56, 189, 248, 0.05);
+    border-color: rgba(56, 189, 248, 0.2);
+}
+
+.item-art {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+    background-color: #1e293b;
+}
+
+.item-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.item-info h4 {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.playlist-item.active .item-info h4 {
+    color: #38bdf8;
+}
+
+.item-info p {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* ========== SCREEN MEDIA BREAKPOINT CONFIGURATION ========== */
+@media (max-width: 700px) {
+    .player-container {
+        grid-template-columns: 1fr;
+    }
+    .player-main {
+        border-right: none;
+        border-bottom: 1px solid #1e293b;
+    }
+}
